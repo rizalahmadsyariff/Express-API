@@ -1,11 +1,10 @@
+require('dotenv').config()
+const PORT = process.env.PORT || 5000
 const express = require('express')
-const bodyParser = require('body-parser');
 const usersRoutes = require('./src/routes/users.js')
 const middlewareLogRequest = require('./src/middleware/log.js')
-require('dotenv').config()
 const app = express()
 
-const PORT = process.env.PORT || 5000
 
 app.use(express.urlencoded())
 app.use(middlewareLogRequest)
